@@ -406,7 +406,34 @@
 
 </head>
 <body>
-<div id="app"></div>
+<div id="app">
+  <div class="login-topbar"></div>
+  <div class="login-wrap">
+    <div class="login-left">
+      <div class="login-box">
+        <div class="login-logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 21V9L12 3L20 9V21H14V14H10V21H4Z" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <div class="brand-name">Classroom</div>
+        <div class="brand-sub">Booking System</div>
+        <div class="login-h1">Welcome!</div>
+        <div class="login-sub">Sign in to access the classroom booking portal</div>
+        <div class="field-label">Username</div>
+        <div class="field-wrap">
+          <span class="field-icon">👤</span>
+          <input type="text" placeholder="Enter your username" disabled>
+        </div>
+        <div class="field-label">Password</div>
+        <div class="field-wrap">
+          <span class="field-icon">🔒</span>
+          <input type="password" placeholder="Enter your password" disabled>
+        </div>
+        <div class="forgot">Forgot password?</div>
+        <button class="btn-signin" type="button" disabled>✔ Sign In</button>
+        <div class="demo-hint">New here? Create your own account</div>
+        <div class="info-note">Interactive sign-in requires JavaScript. Enable it and reload to use the booking system.</div>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
