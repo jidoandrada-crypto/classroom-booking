@@ -26,7 +26,10 @@ jobs:
       - name: Configure API origin
         env:
           CLASSROOM_API_BASE: ${{ vars.CLASSROOM_API_BASE }}
-        run: python3 -c 'from pathlib import Path; import os; p=Path("frontend/index.html"); s=p.read_text(); a=os.environ["CLASSROOM_API_BASE"].rstrip("/"); m="<meta name=\"classroom-api-base\" content=\"\">"; r=f"<meta name=\"classroom-api-base\" content=\"{a}\">"; p.write_text(s.replace(m, r, 1))'
+        run: |
+          if [ -n "$CLASSROOM_API_BASE" ]; then
+            python3 -c 'from pathlib import Path; import os; p=Path("frontend/index.html"); s=p.read_text(); a=os.environ["CLASSROOM_API_BASE"].rstrip("/"); m="<meta name=\"classroom-api-base\" content=\"\">"; r=f"<meta name=\"classroom-api-base\" content=\"{a}\">"; p.write_text(s.replace(m, r, 1))'
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
