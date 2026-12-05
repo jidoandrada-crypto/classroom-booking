@@ -24,22 +24,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Configure API origin
-        shell: bash
-        run: |
-          if [ -n "${{ vars.CLASSROOM_API_BASE }}" ]; then
-            python3 - <<'PY'
-from pathlib import Path
-api = "${{ vars.CLASSROOM_API_BASE }}".rstrip('/')
-path = Path('frontend/index.html')
-text = path.read_text()
-marker = '<meta name="classroom-api-base" content="">'
-if marker in text:
-    text = text.replace(marker, f'<meta name="classroom-api-base" content="{api}">')
-else:
-    text = text.replace('<meta charset="UTF-8">', f'<meta charset="UTF-8">\n<meta name="classroom-api-base" content="{api}">')
-path.write_text(text)
-PY
-          fi
+        env:
+          CLASSROOM_API_BASE: ${{ vars.CLASSROOM_API_BASE }}
+        run: python3 -c 'from pathlib import Path; import os; p=Path("frontend/index.html"); s=p.read_text(); a=os.environ["CLASSROOM_API_BASE"].rstrip("/"); m="<meta name=\"classroom-api-base\" content=\"\">"; r=f"<meta name=\"classroom-api-base\" content=\"{a}\">"; p.write_text(s.replace(m, r, 1))'
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
