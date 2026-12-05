@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="classroom-api-base" content="">
 <title>Classroom Booking System</title>
 <style>
   :root{
@@ -22,7 +23,29 @@
     --green:#2F9E5B;
     --green-bg:#E8F8EE;
     --shadow: 0 10px 30px -12px rgba(90,65,20,.18);
+    --ev-bg:#FDEBD3;
+    --grid-line:#F2ECE2;
+    --col-head-bg:#FBF6F2;
+    --input-bg:#FDF9F6;
   }
+  body.dark{
+    --white:#221E19;
+    --ink:#EFE6D6;
+    --muted:#A99C86;
+    --border:#3B342A;
+    --pink-bg:#3A2A20;
+    --cream:#2A251C;
+    --green-bg:#1E2E22;
+    --shadow:0 10px 30px -12px rgba(0,0,0,.55);
+    --ev-bg:#3A2E22;
+    --grid-line:#2A251E;
+    --col-head-bg:#262019;
+    --input-bg:#1C1914;
+    background:#15130E;
+  }
+  body.dark .ev-block.mine{color:#3A2705;}
+  body.dark .day-col.closed-col{background:#241F18;}
+  body.dark .btn:hover{background:var(--pink-bg);}
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
@@ -107,7 +130,7 @@
   .login-sub{color:var(--muted); font-size:15px; line-height:1.5; margin-bottom:26px;}
   .field-label{font-size:13px; font-weight:700; margin:14px 0 6px;}
   .field-wrap{position:relative;}
-  .field-wrap input{width:100%; padding:13px 14px 13px 40px; border-radius:10px; border:1.5px solid var(--border); background:#FBF6F2; font-size:14px; outline:none;}
+  .field-wrap input{width:100%; padding:13px 14px 13px 40px; border-radius:10px; border:1.5px solid var(--border); background:var(--input-bg); color:var(--ink); font-size:14px; outline:none;}
   .field-wrap input:focus{border-color:var(--red);}
   .field-icon{position:absolute; left:13px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:15px;}
   .eye-toggle{position:absolute; right:13px; top:50%; transform:translateY(-50%); color:var(--muted); background:none; border:none; font-size:14px;}
@@ -253,13 +276,13 @@
   .badge-prof{background:#F1EAE6; color:#6B5F58;}
   .badge-student{background:#F1EAE6; color:#6B5F58;}
   .status{padding:4px 10px; border-radius:20px; font-size:11px; font-weight:700;}
-  .status-confirmed{background:var(--pink-bg); color:var(--red);}
+  .status-confirmed{background:var(--pink-bg); color:var,--red;}
   .status-pending{background:#FBF0D9; color:#A87D1E;}
   .status-cancelled{background:#F1EAE6; color:#8A7B74;}
   .row-actions{display:flex; gap:6px;}
   .icon-btn{width:28px; height:28px; border-radius:7px; border:none; display:flex; align-items:center; justify-content:center; font-size:12px;}
   .icon-btn.edit{background:#FBF0D9; color:#A87D1E;}
-  .icon-btn.del{background:var(--pink-bg); color:var(--red);}
+  .icon-btn.del{background:var(--pink-bg); color:var,--red);}
 
   /* booking form panel */
   .form-panel-head{background:linear-gradient(90deg,var(--maroon),var(--maroon-2)); padding:16px 20px; color:#fff;}
@@ -267,7 +290,7 @@
   .form-panel-head span{display:block; font-size:12px; color:#E5CFA9; margin-top:2px;}
   .form-group{margin-bottom:14px;}
   .form-group label{display:block; font-size:11px; font-weight:800; letter-spacing:.04em; color:var(--muted); margin-bottom:6px;}
-  .form-group input, .form-group select{width:100%; padding:11px 12px; border-radius:9px; border:1px solid var(--border); background:#FDF9F6; font-size:13px;}
+  .form-group input, .form-group select{width:100%; padding:11px 12px; border-radius:9px; border:1px solid var(--border); background:var(--input-bg); color:var(--ink); font-size:13px;}
   .form-row2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
   .info-note{background:#FBF0D9; border-radius:10px; padding:12px 14px; font-size:12.5px; color:#7A5B0F; margin-bottom:16px;}
 
@@ -288,7 +311,7 @@
   .class-meta{font-size:11.5px; color:var(--muted); display:flex; gap:12px;}
   .tagmini{font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:6px;}
   .tagmini.up{background:#FBF0D9; color:#A87D1E;}
-  .tagmini.on{background:var(--green-bg); color:var(--green);}
+  .tagmini.on{background:var(--green-bg); color:var,--green);}
   .tagmini.done{background:#F1EAE6; color:#8A7B74;}
 
   .room-card{border:1px solid var(--border); border-radius:12px; padding:14px; display:flex; gap:12px; margin-bottom:10px;}
@@ -330,6 +353,10 @@
 .swatch.active .swatch-dot{border-color:var(--ink);}
 .swatch:hover .swatch-dot{transform:scale(1.06);}
 .swatch-label{font-size:11.5px; color:var(--muted); font-weight:600;}
+.dm-switch{width:44px; height:24px; border-radius:20px; background:var(--border); position:relative; transition:.2s; flex:none;}
+.dm-switch.on{background:var(--red);}
+.dm-knob{position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:.2s;}
+.dm-switch.on .dm-knob{left:23px;}
 
 .view-toggle{display:inline-flex; background:#F1EADF; border-radius:10px; padding:3px; gap:2px;}
 .view-toggle button{border:none; background:none; padding:7px 14px; border-radius:8px; font-size:12.5px; font-weight:700; color:var(--muted); cursor:pointer;}
@@ -356,13 +383,20 @@
 .duration-presets{display:flex; gap:6px; flex-wrap:wrap; margin:8px 0 2px;}
 .duration-presets button{border:1px solid var(--border); background:var(--white); border-radius:8px; padding:5px 10px; font-size:11.5px; font-weight:700; color:var(--ink); cursor:pointer;}
 .duration-presets button:hover{background:var(--pink-bg); border-color:var(--red);}
+.term-switcher{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+.term-switcher .term-sel{border:1px solid var(--border); background:var(--white); border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; color:var(--ink); cursor:pointer;}
+.term-switcher .term-year{font-size:12px; font-weight:700; color:var(--muted);}
+.block-toggle{display:inline-flex; border:1px solid var(--border); border-radius:8px; overflow:hidden;}
+.block-toggle button{border:0; background:var(--white); padding:6px 12px; font-size:12px; font-weight:700; color:var(--ink); cursor:pointer;}
+.block-toggle button.active{background:var(--red); color:#fff;}
+.block-toggle button:not(.active):hover{background:var(--pink-bg);}
 
 .day-columns{display:grid; grid-template-columns:56px repeat(6,1fr); gap:0; border:1px solid var(--border); border-radius:12px; overflow:hidden;}
-.day-columns .col-head{background:#FBF6F2; text-align:center; font-size:11.5px; font-weight:800; padding:8px 4px; border-bottom:1px solid var(--border); border-left:1px solid var(--border);}
+.day-columns .col-head{background:var(--col-head-bg); text-align:center; font-size:11.5px; font-weight:800; padding:8px 4px; border-bottom:1px solid var(--border); border-left:1px solid var(--border);}
 .day-columns .col-head:first-child{border-left:none;}
 .time-axis{position:relative; border-right:1px solid var(--border);}
 .time-axis .tick{position:absolute; left:0; right:4px; text-align:right; font-size:10px; color:var(--muted); transform:translateY(-6px);}
-.day-col{position:relative; border-left:1px solid var(--border); background:repeating-linear-gradient(to bottom, transparent, transparent 47px, #F2ECE2 47px, #F2ECE2 48px);}
+.day-col{position:relative; border-left:1px solid var(--border); background:repeating-linear-gradient(to bottom, transparent, transparent 47px, var(--grid-line) 47px, var(--grid-line) 48px);}
 .day-col.closed-col{background:#F4F1EE;}
 .day-col .closed-banner{position:absolute; top:6px; left:4px; right:4px; font-size:10px; font-weight:700; color:#A08A73; text-align:center;}
 .ev-block{position:absolute; border-radius:8px; padding:4px 6px; font-size:10.5px; line-height:1.25; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.12); cursor:default;}
@@ -401,7 +435,22 @@ const API = (() => {
   // it directly, change this to '/api' instead.
   // window.location.hostname is empty when this file is opened directly
   // (file://...) rather than served over http — fall back to localhost.
-  const BASE = `http://${window.location.hostname || 'localhost'}:4000/api`;
+  // Configure API origin for GitHub Pages / Cloudflare Pages using
+  // window.CLASSROOM_API_BASE or the classroom-api-base meta tag.
+  // Example: <meta name="classroom-api-base" content="https://api.example.com">
+  // API configuration: set window.CLASSROOM_API_BASE or a meta tag to an API
+  // origin such as https://api.example.com. When hosted with the Express app,
+  // the frontend automatically uses the current origin.
+  const metaApiBase = document.querySelector('meta[name="classroom-api-base"]')?.content?.trim();
+  const configuredApiOrigin = window.CLASSROOM_API_BASE || metaApiBase;
+  let BASE;
+  if (configuredApiOrigin) {
+    BASE = configuredApiOrigin.replace(/\/$/, '') + '/api';
+  } else if (window.location.protocol === 'file:') {
+    BASE = 'http://localhost:4000/api';
+  } else {
+    BASE = window.location.origin + '/api';
+  }
   async function call(path, options = {}) {
     const token = localStorage.getItem('token');
     const res = await fetch(BASE + path, {
@@ -439,10 +488,15 @@ const state = {
   weekAnchor: new Date(),   // which week the day-column view is showing
   calendarMonth: new Date(),
   calendarSelected: todayISO(),
+  // Which semester + block the schedule views are currently showing. Each
+  // semester is split into two halves ("blocks"): A and B.
+  term: { school_year: '', semester: '', block: '' },
+  programFilter: '', // '' = all programs
+  dayFilter: '',     // '' = whole week
   cache: {
-    schedule: [], mySchedule: [], bookings: [],
+    schedule: [], mySchedule: [], bookings: [], terms: [],
     classrooms: [], subjects: [], sections: [], teachers: [],
-    programHeads: [], users: [], closures: [], bookingsAudit: [], students: [], facultySchedule: [], programs: [],
+    programHeads: [], users: [], closures: [], bookingsAudit: [], students: [], facultySchedule: [], programs: [], announcements: [],
   },
 };
 
@@ -469,6 +523,35 @@ function applyTheme(key) {
   localStorage.setItem('theme', key);
 }
 function loadTheme() { applyTheme(localStorage.getItem('theme') || 'terracotta'); }
+
+/* ============== DARK MODE ============== */
+function applyDark(on) { document.body.classList.toggle('dark', !!on); localStorage.setItem('dark', on ? '1' : '0'); }
+function loadDark() { applyDark(localStorage.getItem('dark') === '1'); }
+function toggleDark() { applyDark(!document.body.classList.contains('dark')); render(); }
+
+/* ============== PROGRAM + DAY FILTERS ============== */
+function sectionProgramMap() {
+  const m = {};
+  (state.cache.sections || []).forEach((s) => { m[s.section_name] = s.program_code; });
+  return m;
+}
+function applyProgramFilter(rows) {
+  if (!state.programFilter) return rows;
+  const m = sectionProgramMap();
+  return rows.filter((r) => m[r.section_name] === state.programFilter);
+}
+function applyDayFilter(rows) {
+  return state.dayFilter ? rows.filter((r) => r.day_of_week === state.dayFilter) : rows;
+}
+function scheduleFilters() {
+  const progs = state.cache.programs || [];
+  return `<div class="term-switcher">
+    <select class="term-sel" onchange="setProgramFilter(this.value)"><option value="">All programs</option>${progs.map((p) => `<option value="${p.program_code}" ${state.programFilter === p.program_code ? 'selected' : ''}>${p.program_code}</option>`).join('')}</select>
+    <select class="term-sel" onchange="setDayFilter(this.value)"><option value="">Whole week</option>${DAYS.map((d) => `<option ${state.dayFilter === d ? 'selected' : ''}>${d}</option>`).join('')}</select>
+  </div>`;
+}
+function setProgramFilter(v) { state.programFilter = v; render(); }
+function setDayFilter(v) { state.dayFilter = v; render(); }
 
 /* ============== SUBJECT VISIBILITY BY COURSE + YEAR ============== */
 // A subject with no program_id is global (visible for every course/year).
@@ -682,6 +765,7 @@ function sidebarLight(active) {
     ['#/users', 'users', 'Users'],
     ['#/students', 'userIcon', 'Students'],
     ['#/subjects', 'doc', 'Subjects'],
+    ['#/announcements', 'announce', 'Announcements'],
     ['#/permissions', 'shield', 'Permissions'],
     ['#/reports', 'bar', 'Reports'],
     ['#/settings', 'gear', 'Settings'],
@@ -708,6 +792,7 @@ function sidebarDark(active, roleLabel) {
   const isChair = state.role === 'program_head';
   const links = isChair ? [
     ['#/chair', 'cal', 'Dashboard'],
+    ['#/book', 'plus', 'Book a Room'],
     ['#/schedule', 'cal', 'Schedule'],
     ['#/classrooms', 'room', 'Classrooms'],
     ['#/mybookings', 'book', 'My Bookings'],
@@ -721,9 +806,10 @@ function sidebarDark(active, roleLabel) {
     ['#/faculty', 'users', 'Faculty'],
     ['#/students', 'userIcon', 'Students'],
     ['#/subjects', 'doc', 'Subjects'],
+    ['#/announcements', 'announce', 'Announcements'],
     ['#/reports', 'bar', 'Reports'],
     ['#/settings', 'gear', 'Settings'],
-  ] : [];
+  ] : (state.role === 'teacher' ? [['#/students', 'userIcon', 'Students']] : []);
   return `
   <div class="sidebar dark">
     <div class="side-brand">
@@ -763,7 +849,7 @@ function renderAdmin() {
         <div class="stat-card"><div class="stat-num">${c.users.filter((u) => u.role_name === 'program_head').length}</div><div class="stat-label">Program Chairs</div></div>
       </div>
       <div class="panel dark-head" style="margin-bottom:20px;">
-        <div class="panel-head"><div class="panel-head-title">${state.scheduleViewMode === 'week' ? 'Weekly Schedule' : 'Calendar'}</div>${scheduleViewToggle()}</div>
+        <div class="panel-head"><div class="panel-head-title">${state.scheduleViewMode === 'week' ? 'Weekly Schedule' : 'Calendar'}</div><div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">${termSwitcher()}${scheduleFilters()}${scheduleViewToggle()}</div></div>
         <div class="panel-body"><div class="cal-wrap">${scheduleViewBody()}</div></div>
       </div>
       <div class="panel">
@@ -775,9 +861,11 @@ function renderAdmin() {
 }
 
 function scheduleTable(rows) {
-  if (!rows.length) return `<div class="placeholder-box"><div class="pic">${ic.cal}</div>No bookings yet.</div>`;
+  rows = applyProgramFilter(rows);
+  if (!rows.length) return `<div class="placeholder-box"><div class="pic">${ic.cal}</div>No bookings match the current filters.</div>`;
+  const anyNote = rows.some((r) => r.note);
   return `<div style="overflow-x:auto;"><table class="list">
-    <tr><th>Room</th><th>Subject</th><th>Teacher</th><th>Section</th><th>Day</th><th>Time</th></tr>
+    <tr><th>Room</th><th>Subject</th><th>Teacher</th><th>Section</th><th>Day</th><th>Time</th>${anyNote ? '<th>Original entry</th>' : ''}</tr>
     ${rows.map((r) => `
       <tr>
         <td><div class="room-name">${r.room_name}</div><span class="room-loc">${r.building || ''}</span></td>
@@ -786,6 +874,7 @@ function scheduleTable(rows) {
         <td>${r.section_name}</td>
         <td>${r.day_of_week}</td>
         <td>${fmtTime(r.start_time)} – ${fmtTime(r.end_time)}</td>
+        ${anyNote ? `<td><span class="room-loc" title="${(r.note || '').replace(/"/g, '&quot;')}">${r.note || ''}</span></td>` : ''}
       </tr>`).join('')}
   </table></div>`;
 }
@@ -797,14 +886,16 @@ const GRID_END_HOUR = 22;    // 10:00 PM — covers slots up to 10 hours long
 const PX_PER_MIN = 0.8;      // 48px per hour
 
 function bookingsForRole() {
-  return (state.role === 'admin' || state.role === 'program_head') ? state.cache.bookings : state.cache.schedule;
+  if (state.role === 'admin' || state.role === 'program_head') return state.cache.bookings;
+  return state.cache.mySchedule; // teacher = classes they teach; student = their section's classes
 }
 function closureFor(dateStr) { return state.cache.closures.find((c) => c.closure_date.slice(0, 10) === dateStr); }
 
 function dayColumnGrid() {
   const monday = mondayOfWeek(state.weekAnchor);
   const weekDates = DAYS.map((_, i) => { const d = new Date(monday); d.setDate(d.getDate() + i); return d; });
-  const rows = bookingsForRole();
+  const rows = applyProgramFilter(bookingsForRole());
+  const daysToShow = state.dayFilter ? [state.dayFilter] : DAYS;
   const totalMin = (GRID_END_HOUR - GRID_START_HOUR) * 60;
   const colHeight = totalMin * PX_PER_MIN;
 
@@ -813,7 +904,8 @@ function dayColumnGrid() {
     ticks.push(`<span class="tick" style="top:${(h - GRID_START_HOUR) * 60 * PX_PER_MIN}px;">${fmtTime(pad2(h) + ':00')}</span>`);
   }
 
-  const dayColsHtml = DAYS.map((day, i) => {
+  const dayColsHtml = daysToShow.map((day) => {
+    const i = DAYS.indexOf(day);
     const dateStr = isoDate(weekDates[i]);
     const closure = closureFor(dateStr);
     if (closure) {
@@ -840,7 +932,7 @@ function dayColumnGrid() {
       const widthPct = 100 / numCols;
       const leftPct = colIdx * widthPct;
       const mine = state.role === 'program_head' && b.booked_by === state.programHeadId;
-      return `<div class="ev-block ${mine ? 'mine' : ''}" style="top:${top}px; height:${height}px; left:calc(${leftPct}% + 2px); width:calc(${widthPct}% - 4px); background:${mine ? 'var(--gold-light)' : '#FDEBD3'};">
+      return `<div class="ev-block ${mine ? 'mine' : ''}" style="top:${top}px; height:${height}px; left:calc(${leftPct}% + 2px); width:calc(${widthPct}% - 4px); background:${mine ? 'var(--gold-light)' : 'var(--ev-bg)'};">
         <b>${b.subject_code}</b>${b.room_name} · ${fmtTime(b.start_time)}–${fmtTime(b.end_time)}
       </div>`;
     }).join('');
@@ -853,9 +945,9 @@ function dayColumnGrid() {
       <div class="month-label">${fmtDateShort(weekDates[0])} – ${fmtDateShort(weekDates[5])}, ${weekDates[0].getFullYear()}</div>
       <button onclick="changeWeek(1)">›</button>
     </div>
-    <div class="day-columns">
+    <div class="day-columns" style="grid-template-columns:56px repeat(${daysToShow.length},1fr);">
       <div class="col-head"></div>
-      ${DAYS.map((d, i) => `<div class="col-head">${d.slice(0, 3).toUpperCase()}<br><span style="font-weight:600; color:var(--muted);">${weekDates[i].getDate()}</span></div>`).join('')}
+      ${daysToShow.map((d) => { const i = DAYS.indexOf(d); return `<div class="col-head">${d.slice(0, 3).toUpperCase()}<br><span style="font-weight:600; color:var(--muted);">${weekDates[i].getDate()}</span></div>`; }).join('')}
       <div class="time-axis" style="height:${colHeight}px;">${ticks.join('')}</div>
       ${dayColsHtml}
     </div>`;
@@ -874,7 +966,7 @@ function monthCalendarView() {
   const firstOfMonth = new Date(year, month, 1);
   const startWeekday = firstOfMonth.getDay(); // 0 = Sunday
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const rows = bookingsForRole();
+  const rows = applyProgramFilter(bookingsForRole());
   const countByDow = {};
   rows.forEach((b) => { countByDow[b.day_of_week] = (countByDow[b.day_of_week] || 0) + 1; });
   const todayStr = todayISO();
@@ -953,7 +1045,7 @@ function renderChair() {
       <div class="topline">
         <div><div class="page-title">Booking Dashboard</div><div class="page-sub">Your bookings across all classrooms</div></div>
         <div class="top-actions">
-          <button class="btn btn-gold" onclick="document.getElementById('subjectSelect').focus()">${ic.plus} New Booking</button>
+          <button class="btn btn-gold" onclick="openBookingModal()">${ic.plus} New Booking</button>
         </div>
       </div>
 
@@ -967,7 +1059,7 @@ function renderChair() {
       <div class="content-grid with-side">
         <div>
           <div class="panel dark-head" style="margin-bottom:20px;">
-            <div class="panel-head"><div class="panel-head-title">${state.scheduleViewMode === 'week' ? 'Weekly Schedule' : 'Calendar'}</div>${scheduleViewToggle()}</div>
+            <div class="panel-head"><div class="panel-head-title">${state.scheduleViewMode === 'week' ? 'Weekly Schedule' : 'Calendar'}</div><div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">${termSwitcher()}${scheduleFilters()}${scheduleViewToggle()}</div></div>
             <div class="panel-body"><div class="cal-wrap" id="chairGrid">${scheduleViewBody()}</div></div>
           </div>
           <div class="panel">
@@ -998,8 +1090,11 @@ function renderChair() {
                   <select id="daySelect">${DAYS.map((d) => `<option>${d}</option>`).join('')}</select>
                 </div>
                 <div class="form-group"><label>SEMESTER</label>
-                  <select id="semesterSelect"><option>1st Semester</option><option>2nd Semester</option><option>Summer</option></select>
+                  <select id="semesterSelect"><option ${state.term.semester === '1st Semester' ? 'selected' : ''}>1st Semester</option><option ${state.term.semester === '2nd Semester' ? 'selected' : ''}>2nd Semester</option><option ${state.term.semester === 'Summer' ? 'selected' : ''}>Summer</option></select>
                 </div>
+              </div>
+              <div class="form-group"><label>BLOCK <span style="font-weight:400; color:var(--muted);">(half of the semester)</span></label>
+                <select id="blockSelect"><option value="A" ${state.term.block !== 'B' ? 'selected' : ''}>Block A</option><option value="B" ${state.term.block === 'B' ? 'selected' : ''}>Block B</option></select>
               </div>
               <div class="form-row2">
                 <div class="form-group"><label>START TIME</label><input id="startInput" type="time" value="08:00" oninput="computeDuration('startInput','endInput','chairDuration')"></div>
@@ -1007,7 +1102,7 @@ function renderChair() {
               </div>
               <div class="duration-presets">${[1, 2, 3, 4, 6, 8, 10].map((h) => `<button type="button" onclick="setDurationPreset('startInput','endInput','chairDuration',${h})">${h}h</button>`).join('')}</div>
               <div class="duration-badge" id="chairDuration">Duration: 1h</div>
-              <div class="form-group" style="margin-top:12px;"><label>SCHOOL YEAR</label><input id="schoolYearInput" placeholder="e.g. 2025-2026" value="2025-2026"></div>
+              <div class="form-group" style="margin-top:12px;"><label>SCHOOL YEAR</label><input id="schoolYearInput" placeholder="e.g. 2026-2027" value="${state.term.school_year || '2025-2026'}"></div>
               <button class="btn btn-primary" style="width:100%; justify-content:center; padding:13px; margin-top:6px;" onclick="confirmChairBooking()">${ic.check} Confirm Booking</button>
             </div>
           </div>
@@ -1057,6 +1152,7 @@ async function confirmChairBooking() {
     section_id: Number(document.getElementById('sectionSelect').value),
     day_of_week: document.getElementById('daySelect').value,
     semester: document.getElementById('semesterSelect').value,
+    block: document.getElementById('blockSelect').value,
     start_time: document.getElementById('startInput').value,
     end_time: document.getElementById('endInput').value,
     school_year: document.getElementById('schoolYearInput').value.trim() || '2025-2026',
@@ -1078,15 +1174,29 @@ async function confirmChairBooking() {
 function renderStudent() {
   const isProf = state.role === 'teacher';
   const rows = state.cache.mySchedule;
+  const uniq = (key) => new Set(rows.map((r) => r[key])).size;
   return `
   <div class="shell">
-    ${sidebarDark(isProf ? '#/student' : '#/student', isProf ? 'Professor' : 'Student')}
+    ${sidebarDark('#/student', isProf ? 'Professor' : 'Student')}
     <div class="main">
       <div class="topline">
-        <div><div class="page-title">My Schedule</div><div class="page-sub">${isProf ? 'Classes you teach' : 'Classes for your section'}</div></div>
+        <div><div class="page-title">My Dashboard</div><div class="page-sub">${isProf ? 'The classes you teach' : 'Classes for your section'}</div></div>
       </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num" style="color:#C4453B;">${rows.length}</div><div class="stat-label">${isProf ? 'Classes You Teach' : 'Your Classes'}</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:#A87D1E;">${uniq('room_name')}</div><div class="stat-label">Rooms</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:#2F9E5B;">${uniq('subject_code')}</div><div class="stat-label">Subjects</div></div>
+        <div class="stat-card"><div class="stat-num">${uniq('day_of_week')}</div><div class="stat-label">Days With Class</div></div>
+      </div>
+
+      <div class="panel dark-head" style="margin-bottom:20px;">
+        <div class="panel-head"><div class="panel-head-title">${state.scheduleViewMode === 'week' ? 'Weekly Schedule' : 'Calendar'}</div><div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">${termSwitcher()}${scheduleFilters()}${scheduleViewToggle()}</div></div>
+        <div class="panel-body"><div class="cal-wrap">${scheduleViewBody()}</div></div>
+      </div>
+
       <div class="panel">
-        <div class="panel-head"><div class="panel-head-title">${isProf ? 'Your Classes' : 'Your Section&#39;s Classes'}</div></div>
+        <div class="panel-head"><div class="panel-head-title">${isProf ? 'Your Classes' : "Your Section's Classes"}</div></div>
         <div class="panel-body">${scheduleTable(rows)}</div>
       </div>
     </div>
@@ -1099,13 +1209,107 @@ function renderSchedulePage() {
   return `
   <div class="shell">
     ${light ? sidebarLight('#/schedule') : sidebarDark('#/schedule', ROLE_LABEL[state.role])}
-    <div class="main">
+    <div class="
       <div class="topline">
         <div><div class="page-title">Full Schedule</div><div class="page-sub">${state.cache.schedule.length} active bookings</div></div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">${termSwitcher()}${scheduleFilters()}</div>
       </div>
-      <div class="panel"><div class="panel-body">${scheduleTable(state.cache.schedule)}</div></div>
+      <div class="panel"><div class="panel-body">${scheduleTable(applyDayFilter(state.cache.schedule))}</div></div>
     </div>
   </div>`;
+}
+
+/* ============== MY SUBJECTS (student: search a subject → its room/time) ============== */
+function renderMySubjectsPage() {
+  const rows = state.cache.mySchedule || [];
+  return `
+  <div class="shell">
+    ${state.role === 'admin' ? sidebarLight('#/mysubjects') : sidebarDark('#/mysubjects', ROLE_LABEL[state.role])}
+    <div class="main">
+      <div class="topline"><div><div class="page-title">My Subjects</div><div class="page-sub">Search a subject to see which room it's in</div></div></div>
+      <div class="search-row" style="margin-bottom:14px;"><input placeholder="Search by subject code or name… (e.g. IT202)" oninput="filterSubjectRows(this.value)"></div>
+      <div class="panel"><div class="panel-body" id="mySubjectsWrap">${mySubjectsTable(rows)}</div></div>
+    </div>
+  </div>`;
+}
+function mySubjectsTable(rows) {
+  if (!rows.length) return `<div class="placeholder-box"><div class="pic">${ic.doc}</div>No classes assigned yet. Once your section's classes are booked, they'll show here.</div>`;
+  return `<div style="overflow-x:auto;"><table class="list">
+    <tr><th>Subject</th><th>Room</th><th>Day</th><th>Time</th><th>Teacher</th></tr>
+    ${rows.map((r) => `<tr data-subject="${escapeHtml((r.subject_code + ' ' + (r.subject_name || '')).toLowerCase())}">
+      <td><b>${r.subject_code}</b><br><span class="room-loc">${r.subject_name || ''}</span></td>
+      <td><span class="room-name">${r.room_name}</span>${r.building ? ' <span class="room-loc">' + r.building + '</span>' : ''}</td>
+      <td>${r.day_of_week}</td>
+      <td>${fmtTime(r.start_time)}–${fmtTime(r.end_time)}</td>
+      <td>${r.teacher_name}</td>
+    </tr>`).join('')}
+  </table></div>`;
+}
+function filterSubjectRows(q) {
+  q = (q || '').toLowerCase();
+  document.querySelectorAll('#mySubjectsWrap tr[data-subject]').forEach((tr) => {
+    tr.style.display = tr.getAttribute('data-subject').includes(q) ? '' : 'none';
+  });
+}
+
+/* ============== ANNOUNCEMENTS ============== */
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function fmtStamp(ts) { try { return new Date(ts).toLocaleString(); } catch (_) { return ts; } }
+
+function renderAnnouncementsPage() {
+  const light = state.role === 'admin';
+  const canPost = ['admin', 'program_head', 'teacher'].includes(state.role);
+  const list = state.cache.announcements || [];
+  return `
+  <div class="shell">
+    ${light ? sidebarLight('#/announcements') : sidebarDark('#/announcements', ROLE_LABEL[state.role])}
+    <div class="main">
+      <div class="topline"><div><div class="page-title">Announcements</div><div class="page-sub">${list.length} post${list.length === 1 ? '' : 's'}</div></div></div>
+      ${canPost ? `
+      <div class="panel" style="margin-bottom:20px;">
+        <div class="form-panel-head"><b>Post an Announcement</b><span>Visible to everyone in the system</span></div>
+        <div class="panel-body">
+          <div class="form-group"><label>TITLE</label><input id="annTitle" placeholder="e.g. Room SJ201 unavailable this Friday"></div>
+          <div class="form-group"><label>MESSAGE</label><textarea id="annBody" rows="3" style="width:100%; padding:11px 12px; border-radius:9px; border:1px solid var(--border); background:var(--input-bg); color:var(--ink); font-size:13px; font-family:inherit; resize:vertical;" placeholder="Write your announcement…"></textarea></div>
+          <button class="btn btn-primary" onclick="postAnnouncement()">${ic.plus} Post Announcement</button>
+        </div>
+      </div>` : `<div class="banner banner-blue" style="margin-bottom:16px;">ⓘ Announcements are posted by admins, program chairs, and professors. You can read them all here.</div>`}
+      ${list.length ? list.map((a) => `
+        <div class="panel" style="margin-bottom:14px;">
+          <div class="panel-body">
+            <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+              <div style="flex:1;">
+                <div style="font-weight:800; font-size:15px; margin-bottom:5px;">${escapeHtml(a.title)}</div>
+                <div style="white-space:pre-wrap; font-size:13.5px; line-height:1.55;">${escapeHtml(a.body)}</div>
+                <div class="room-loc" style="margin-top:10px;">${escapeHtml(a.author_name)} · ${ROLE_LABEL[a.author_role] || a.author_role} · ${fmtStamp(a.created_at)}</div>
+              </div>
+              ${(state.role === 'admin' || a.created_by === state.userId) ? `<button class="icon-btn del" title="Delete" onclick="deleteAnnouncement(${a.announcement_id})">${ic.trash}</button>` : ''}
+            </div>
+          </div>
+        </div>`).join('') : `<div class="placeholder-box"><div class="pic">${ic.announce}</div>No announcements yet.</div>`}
+    </div>
+  </div>`;
+}
+async function postAnnouncement() {
+  const title = document.getElementById('annTitle').value.trim();
+  const body = document.getElementById('annBody').value.trim();
+  if (!title || !body) { toast('Please add a title and a message'); return; }
+  try {
+    await API.post('/announcements', { title, body });
+    toast('Announcement posted');
+    state.cache.announcements = await API.get('/announcements');
+    render();
+  } catch (err) { toast(err.message); }
+}
+async function deleteAnnouncement(id) {
+  try {
+    await API.del(`/announcements/${id}`);
+    toast('Announcement deleted');
+    state.cache.announcements = await API.get('/announcements');
+    render();
+  } catch (err) { toast(err.message); }
 }
 
 /* ============== BOOKING MODAL (admin + program_head edit/create) ============== */
@@ -1122,7 +1326,9 @@ function modalMarkup() {
         <div class="form-group"><label>TEACHER</label><select id="mTeacher">${c.teachers.map((t) => `<option value="${t.teacher_id}">${t.name}</option>`).join('')}</select></div>
         <div class="form-row2">
           <div class="form-group"><label>DAY</label><select id="mDay">${DAYS.map((d) => `<option>${d}</option>`).join('')}</select></div>
-          <div class="form-group"><label>SEMESTER</label><select id="mSemester"><option>1st Semester</option><option>2nd Semester</option><option>Summer</option></select></div>
+          <div class="form-group"><label>SEMESTER</label><select id="mSemester"><option ${state.term.semester === '1st Semester' ? 'selected' : ''}>1st Semester</option><option ${state.term.semester === '2nd Semester' ? 'selected' : ''}>2nd Semester</option><option ${state.term.semester === 'Summer' ? 'selected' : ''}>Summer</option></select></div>
+        </div>
+        <div class="form-group"><label>BLOCK <span style="font-weight:400; color:var(--muted);">(half of the semester)</span></label><select id="mBlock"><option value="A" ${state.term.block !== 'B' ? 'selected' : ''}>Block A</option><option value="B" ${state.term.block === 'B' ? 'selected' : ''}>Block B</option></select>
         </div>
         <div class="form-row2">
           <div class="form-group"><label>START TIME</label><input id="mStart" type="time" oninput="computeDuration('mStart','mEnd','modalDuration')"></div>
@@ -1130,7 +1336,7 @@ function modalMarkup() {
         </div>
         <div class="duration-presets">${[1, 2, 3, 4, 6, 8, 10].map((h) => `<button type="button" onclick="setDurationPreset('mStart','mEnd','modalDuration',${h})">${h}h</button>`).join('')}</div>
         <div class="duration-badge" id="modalDuration"></div>
-        <div class="form-group" style="margin-top:12px;"><label>SCHOOL YEAR</label><input id="mSchoolYear" value="2025-2026"></div>
+        <div class="form-group" style="margin-top:12px;"><label>SCHOOL YEAR</label><input id="mSchoolYear" value="${state.term.school_year || '2025-2026'}"></div>
         ${state.role === 'admin' ? `<div class="form-group"><label>BOOKED BY (PROGRAM CHAIR)</label><select id="mBookedBy">${c.programHeads.map((p) => `<option value="${p.program_head_id}">${p.name}</option>`).join('')}</select></div>` : ''}
         <button class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;" onclick="saveBookingModal()">${ic.check} Save Booking</button>
       </div>
@@ -1150,6 +1356,7 @@ function openBookingModal(id) {
     document.getElementById('mSubject').value = b.subject_id;
     document.getElementById('mDay').value = b.day_of_week;
     document.getElementById('mSemester').value = b.semester;
+    document.getElementById('mBlock').value = b.block || 'A';
     document.getElementById('mStart').value = b.start_time.slice(0, 5);
     document.getElementById('mEnd').value = b.end_time.slice(0, 5);
     document.getElementById('mSchoolYear').value = b.school_year;
@@ -1157,6 +1364,9 @@ function openBookingModal(id) {
   } else {
     document.getElementById('mStart').value = '08:00';
     document.getElementById('mEnd').value = '09:00';
+    if (state.term.semester) document.getElementById('mSemester').value = state.term.semester;
+    document.getElementById('mBlock').value = state.term.block || 'A';
+    document.getElementById('mSchoolYear').value = state.term.school_year || '2025-2026';
     refreshSubjectOptions('mSection', 'mSubject');
   }
   computeDuration('mStart', 'mEnd', 'modalDuration');
@@ -1171,6 +1381,7 @@ async function saveBookingModal() {
     section_id: Number(document.getElementById('mSection').value),
     day_of_week: document.getElementById('mDay').value,
     semester: document.getElementById('mSemester').value,
+    block: document.getElementById('mBlock').value,
     start_time: document.getElementById('mStart').value,
     end_time: document.getElementById('mEnd').value,
     school_year: document.getElementById('mSchoolYear').value.trim(),
@@ -1216,28 +1427,58 @@ function renderClassroomsPage(hash) {
         <div><div class="page-title">${title}</div><div class="page-sub">${list.length} rooms across ${new Set(list.map((c) => c.building)).size} buildings</div></div>
         <div class="top-actions">${canEdit ? `<button class="btn btn-primary" onclick="openClassroomModal()">${ic.plus} Add Classroom</button>` : ''}</div>
       </div>
+      <div class="search-row" style="margin-bottom:14px;"><input placeholder="Search rooms by name… (e.g. SJ201, ITM LAB)" oninput="filterRoomRows(this.value)"></div>
       <div class="panel"><div class="panel-body" id="classroomsTableWrap">${classroomRowsTable(canEdit)}</div></div>
     </div>
   </div>`;
 }
 function classroomRowsTable(canEdit) {
   const rows = state.cache.classrooms.map((c) => `
-    <tr>
+    <tr data-room="${escapeHtml(c.room_name)}">
       <td><div class="room-name">${c.room_name}</div></td>
       <td>${c.building || '—'}<br><span class="room-loc">${c.floor_level || ''}</span></td>
       <td>${c.capacity || '—'} seats</td>
       <td>${c.room_type}</td>
       <td><span class="status ${c.is_active ? 'status-confirmed' : 'status-cancelled'}">${c.is_active ? 'Active' : 'Inactive'}</span></td>
+      <td><button class="btn" style="padding:6px 11px; font-size:12px;" data-room="${escapeHtml(c.room_name)}" onclick="openRoomSchedule(this)">${ic.cal} When booked</button></td>
       ${canEdit ? `<td><div class="row-actions">
         <button class="icon-btn edit" onclick="openClassroomModal(${c.classroom_id})">${ic.edit}</button>
         <button class="icon-btn del" onclick="deleteClassroom(${c.classroom_id})">${ic.trash}</button>
       </div></td>` : ''}
     </tr>`).join('');
   return `<div style="overflow-x:auto;"><table class="list">
-    <tr><th>Room</th><th>Location</th><th>Capacity</th><th>Type</th><th>Status</th>${canEdit ? '<th>Actions</th>' : ''}</tr>
+    <tr><th>Room</th><th>Location</th><th>Capacity</th><th>Type</th><th>Status</th><th>Schedule</th>${canEdit ? '<th>Actions</th>' : ''}</tr>
     ${rows}
   </table></div>`;
 }
+function filterRoomRows(q) {
+  q = (q || '').toLowerCase();
+  document.querySelectorAll('#classroomsTableWrap tr[data-room]').forEach((tr) => {
+    tr.style.display = tr.getAttribute('data-room').toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+/* ---- "When is this room booked?" — reads the current term's schedule ---- */
+function roomScheduleModalMarkup() {
+  return `
+  <div class="modal-overlay" id="roomScheduleOverlay">
+    <div class="modal-box">
+      <div class="modal-head"><b id="roomSchedTitle">Room Schedule</b><button class="modal-close" onclick="closeRoomSchedule()">✕</button></div>
+      <div class="modal-body" id="roomSchedBody"></div>
+    </div>
+  </div>`;
+}
+function openRoomSchedule(el) {
+  const roomName = typeof el === 'string' ? el : el.getAttribute('data-room');
+  const rows = (state.cache.schedule || [])
+    .filter((b) => b.room_name === roomName)
+    .sort((a, b) => (DAYS.indexOf(a.day_of_week) - DAYS.indexOf(b.day_of_week)) || String(a.start_time).localeCompare(String(b.start_time)));
+  document.getElementById('roomSchedTitle').textContent = `${roomName} — when it's booked`;
+  document.getElementById('roomSchedBody').innerHTML = rows.length
+    ? `<div style="overflow-x:auto;"><table class="list"><tr><th>Day</th><th>Time</th><th>Subject</th><th>Section</th><th>Teacher</th></tr>${rows.map((r) => `<tr><td>${r.day_of_week}</td><td>${fmtTime(r.start_time)}–${fmtTime(r.end_time)}</td><td>${r.subject_code}</td><td>${r.section_name}</td><td>${r.teacher_name}</td></tr>`).join('')}</table></div><div class="room-loc" style="margin-top:10px;">Showing ${state.term.semester || ''} · Block ${state.term.block || ''} · ${state.term.school_year || ''}. Any day/time not listed is free.</div>`
+    : `<div class="placeholder-box" style="padding:24px;">No classes booked in this room for the current term — it's free all week.</div>`;
+  document.getElementById('roomScheduleOverlay').classList.add('open');
+}
+function closeRoomSchedule() { document.getElementById('roomScheduleOverlay').classList.remove('open'); }
 function classroomModalMarkup() {
   return `
   <div class="modal-overlay" id="classroomModalOverlay">
@@ -1335,6 +1576,7 @@ function userRowsTable(list) {
     <tr>
       <td><div class="who"><div class="av">${initials(u.first_name + ' ' + u.last_name)}</div>${u.first_name} ${u.last_name}</div></td>
       <td><span class="badge ${badgeClass[u.role_name] || ''}">${ROLE_LABEL[u.role_name] || u.role_name}</span></td>
+      <td>${u.id_number || '—'}</td>
       <td>${u.email}</td>
       <td>${state.role === 'admin' ? `<div class="row-actions">
         <button class="icon-btn edit" onclick="openUserModal(${u.user_id})">${ic.edit}</button>
@@ -1342,7 +1584,7 @@ function userRowsTable(list) {
       </div>` : ''}</td>
     </tr>`).join('');
   return `<div style="overflow-x:auto;"><table class="list">
-    <tr><th>Name</th><th>Role</th><th>Email</th><th>Actions</th></tr>
+    <tr><th>Name</th><th>Role</th><th>ID Number</th><th>Email</th><th>Actions</th></tr>
     ${rows}
   </table></div>`;
 }
@@ -1356,8 +1598,11 @@ function userModalMarkup() {
           <div class="form-group"><label>FIRST NAME</label><input id="uFirst" placeholder="Jane"></div>
           <div class="form-group"><label>LAST NAME</label><input id="uLast" placeholder="Cruz"></div>
         </div>
-        <div class="form-group" id="uRoleWrap"><label>ROLE</label>
-          <select id="uRole"><option value="admin">Admin</option><option value="program_head">Program Chair</option><option value="teacher">Professor</option><option value="student">Student</option></select>
+        <div class="form-row2">
+          <div class="form-group" id="uRoleWrap"><label>ROLE</label>
+            <select id="uRole"><option value="admin">Admin</option><option value="program_head">Program Chair</option><option value="teacher">Professor</option><option value="student">Student</option></select>
+          </div>
+          <div class="form-group"><label>ID NUMBER</label><input id="uIdNumber" placeholder="e.g. T-2026-001"></div>
         </div>
         <div class="form-group"><label>EMAIL</label><input id="uEmail" placeholder="name@school.edu"></div>
         <div class="form-row2">
@@ -1377,7 +1622,8 @@ function openUserModal(id) {
   document.getElementById('uFirst').value = u ? u.first_name : '';
   document.getElementById('uLast').value = u ? u.last_name : '';
   document.getElementById('uRole').value = u ? u.role_name : 'student';
-  document.getElementById('uRoleWrap').style.display = u ? 'none' : 'block'; // role is fixed once role-specific rows exist
+  document.getElementById('uRoleWrap').style.display = 'block'; // admins can change a user's role
+  document.getElementById('uIdNumber').value = u ? (u.id_number || '') : '';
   document.getElementById('uEmail').value = u ? u.email : '';
   document.getElementById('uUsername').value = u ? u.username || '' : '';
   document.getElementById('uPassword').value = '';
@@ -1391,16 +1637,17 @@ async function saveUserModal() {
   const email = document.getElementById('uEmail').value.trim();
   const username = document.getElementById('uUsername').value.trim();
   const password = document.getElementById('uPassword').value;
+  const id_number = document.getElementById('uIdNumber').value.trim();
   try {
     if (editingUserId) {
-      const body = { first_name, last_name, email, username };
+      const body = { first_name, last_name, email, username, id_number, role: document.getElementById('uRole').value };
       if (password) body.password = password;
       await API.put(`/users/${editingUserId}`, body);
       toast('User updated');
     } else {
       if (!password) { toast('Please set a password for the new user'); return; }
       const role = document.getElementById('uRole').value;
-      await API.post('/users', { first_name, last_name, email, username, password, role });
+      await API.post('/users', { first_name, last_name, email, username, password, role, id_number });
       toast('User added');
     }
     closeUserModal();
@@ -1426,7 +1673,7 @@ function renderFacultyPage() {
   const light = state.role === 'admin';
   const byTeacher = {};
   state.cache.facultySchedule.forEach((row) => {
-    if (!byTeacher[row.teacher_id]) byTeacher[row.teacher_id] = { name: row.teacher_name, email: row.email, classes: [] };
+    if (!byTeacher[row.teacher_id]) byTeacher[row.teacher_id] = { name: row.teacher_name, email: row.email, id_number: row.id_number, classes: [] };
     if (row.booking_id) byTeacher[row.teacher_id].classes.push(row);
   });
   const teachers = Object.values(byTeacher);
@@ -1440,7 +1687,7 @@ function renderFacultyPage() {
       ${teachers.length ? teachers.map((t) => `
         <div class="panel" style="margin-bottom:16px;">
           <div class="panel-head">
-            <div class="who"><div class="av">${initials(t.name)}</div><div><div class="panel-head-title">${t.name}</div><div style="font-size:12px; color:var(--muted); font-weight:500;">${t.email}</div></div></div>
+            <div class="who"><div class="av">${initials(t.name)}</div><div><div class="panel-head-title">${t.name}</div><div style="font-size:12px; color:var(--muted); font-weight:500;">${t.id_number ? 'ID: ' + t.id_number + ' · ' : ''}${t.email}</div></div></div>
             <span class="badge badge-prof">${t.classes.length} ${t.classes.length === 1 ? 'class' : 'classes'}</span>
           </div>
           <div class="panel-body">${t.classes.length ? scheduleTable(t.classes.map((c) => ({ ...c, teacher_name: t.name }))) : `<div class="placeholder-box" style="padding:18px;">No classes scheduled.</div>`}</div>
@@ -1468,15 +1715,19 @@ function renderStudentsPage() {
 function studentsTable(list) {
   if (!list.length) return `<div class="placeholder-box"><div class="pic">${ic.userIcon}</div>No students yet.</div>`;
   return `<div style="overflow-x:auto;"><table class="list">
-    <tr><th>Name</th><th>Email</th><th>Course</th><th>Year Level</th><th>Section</th><th>Actions</th></tr>
+    <tr><th>Name</th><th>LRN</th><th>Email</th><th>Course</th><th>Year Level</th><th>Section</th><th>Actions</th></tr>
     ${list.map((s) => `
       <tr>
         <td><div class="who"><div class="av">${initials(s.first_name + ' ' + s.last_name)}</div>${s.first_name} ${s.last_name}</div></td>
+        <td>${s.lrn || '<span style="color:var(--muted);">—</span>'}</td>
         <td>${s.email}</td>
         <td>${s.program_code || '<span style="color:var(--muted);">Unassigned</span>'}</td>
         <td>${s.year_level ? 'Year ' + s.year_level : '—'}</td>
         <td>${s.section_name || '—'}</td>
-        <td><button class="icon-btn edit" onclick="openStudentSectionModal(${s.student_id})">${ic.edit}</button></td>
+        <td><div class="row-actions">
+          <button class="icon-btn edit" title="Assign course / LRN" onclick="openStudentSectionModal(${s.student_id})">${ic.edit}</button>
+          ${state.role === 'admin' ? `<button class="icon-btn" title="Edit account & password" onclick="openUserModal(${s.user_id})">${ic.gear}</button>` : ''}
+        </div></td>
       </tr>`).join('')}
   </table></div>`;
 }
@@ -1494,6 +1745,7 @@ function studentSectionModalMarkup() {
       <div class="modal-head"><b>Assign Course &amp; Year</b><button class="modal-close" onclick="closeStudentSectionModal()">✕</button></div>
       <div class="modal-body">
         <div id="ssmStudentName" style="font-weight:700; margin-bottom:14px;"></div>
+        <div class="form-group"><label>LRN <span style="font-weight:400; color:var(--muted);">(Learner Reference Number)</span></label><input id="ssmLrn" placeholder="e.g. 202350253"></div>
         <div class="form-row2">
           <div class="form-group"><label>COURSE</label>
             <select id="ssmProgram" onchange="refreshSectionChoicesForStudentModal()">${programs.map((p) => `<option value="${p.program_id}">${p.program_code}</option>`).join('')}</select>
@@ -1520,6 +1772,7 @@ function openStudentSectionModal(studentId) {
   editingStudentId = studentId;
   const s = state.cache.students.find((x) => x.student_id === studentId);
   document.getElementById('ssmStudentName').textContent = s ? `${s.first_name} ${s.last_name}` : '';
+  document.getElementById('ssmLrn').value = (s && s.lrn) || '';
   document.getElementById('ssmProgram').value = (s && s.program_id) || (state.cache.programs[0] && state.cache.programs[0].program_id);
   document.getElementById('ssmYearLevel').value = (s && s.year_level) || 1;
   refreshSectionChoicesForStudentModal(s ? s.section_id : null);
@@ -1555,10 +1808,13 @@ async function quickAddSection() {
 }
 async function saveStudentSection() {
   const section_id = Number(document.getElementById('ssmSection').value) || null;
-  if (!section_id) { toast('Pick or create a section first'); return; }
+  const lrn = document.getElementById('ssmLrn').value.trim();
+  if (!section_id && !lrn) { toast('Pick a section or enter an LRN'); return; }
+  const body = { lrn };
+  if (section_id) body.section_id = section_id;
   try {
-    await API.put(`/students/${editingStudentId}/section`, { section_id });
-    toast('Student assigned');
+    await API.put(`/students/${editingStudentId}/section`, body);
+    toast('Student updated');
     closeStudentSectionModal();
     state.cache.students = await API.get('/students');
     render();
@@ -1719,6 +1975,18 @@ function renderSettingsPage() {
         </div>
       </div>
 
+      <div class="panel" style="margin-bottom:20px;">
+        <div class="panel-head"><div class="panel-head-title">Dark Mode</div></div>
+        <div class="panel-body">
+          <label style="display:flex; align-items:center; gap:12px; cursor:pointer; font-size:14px; font-weight:600;">
+            <span class="dm-switch ${document.body.classList.contains('dark') ? 'on' : ''}"><span class="dm-knob"></span></span>
+            <input type="checkbox" style="display:none;" ${document.body.classList.contains('dark') ? 'checked' : ''} onchange="toggleDark()">
+            ${document.body.classList.contains('dark') ? 'Dark mode is on' : 'Turn on dark mode'}
+          </label>
+          <div class="page-sub" style="margin-top:8px;">Dims the whole app for low-light use. Your accent color is kept. Saved on this device.</div>
+        </div>
+      </div>
+
       ${canManageClosures ? `
       <div class="panel">
         <div class="panel-head"><div class="panel-head-title">School Closures (No-Class Days)</div></div>
@@ -1804,23 +2072,79 @@ function bookingsAuditTable(rows) {
 }
 
 /* ============== DATA LOADING ============== */
+/* ---- Semester + Block filtering --------------------------------------
+   Each semester is cut into two halves ("blocks"), A and B. The switcher
+   lets everyone flip the schedule views between them. ------------------- */
+function termQuery() {
+  const p = new URLSearchParams();
+  if (state.term.school_year) p.set('school_year', state.term.school_year);
+  if (state.term.semester) p.set('semester', state.term.semester);
+  if (state.term.block) p.set('block', state.term.block);
+  const q = p.toString();
+  return q ? '?' + q : '';
+}
+function optsFor(field, filter) {
+  return [...new Set((state.cache.terms || [])
+    .filter(filter).map((t) => t[field]))];
+}
+function termSwitcher() {
+  const terms = state.cache.terms || [];
+  if (!terms.length) return '';
+  const years = optsFor('school_year', () => true);
+  const sems = optsFor('semester', (t) => t.school_year === state.term.school_year);
+  const blocks = optsFor('block', (t) => t.school_year === state.term.school_year && t.semester === state.term.semester);
+  return `<div class="term-switcher">
+    ${years.length > 1 ? `<select class="term-sel" onchange="setTerm('school_year', this.value)">${years.map((y) => `<option ${y === state.term.school_year ?
+ 'selected' : ''}>${y}</option>`).join('')}</select>` : ''}
+    ${sems.length > 1 ? `<select class="term-sel" onchange="setTerm('semester', this.value)">${sems.map((s) => `<option ${s === state.term.semester ? 'selected' : ''}>${s}</option>`).join('')}</select>` : ''}
+    ${blocks.length > 1 ? `<select class="term-sel" onchange="setTerm('block', this.value)">${blocks.map((b) => `<option value="${b}" ${b === state.term.block ? 'selected' : ''}>Block ${b}</option>`).join('')}</select>` : ''}
+  </div>`;
+}
+function normalizeTerm() {
+  const sems = optsFor('semester', (t) => t.school_year === state.term.school_year);
+  if (!sems.includes(state.term.semester)) state.term.semester = sems[0];
+  const blocks = optsFor('block', (t) => t.school_year === state.term.school_year && t.semester === state.term.semester);
+  if (!blocks.includes(state.term.block)) state.term.block = blocks[0];
+}
+async function reloadScheduleForTerm() {
+  const q = termQuery();
+  state.cache.schedule = await API.get('/schedule' + q);
+  state.cache.mySchedule = await API.get('/my-schedule' + q);
+  if (state.role === 'admin' || state.role === 'program_head') {
+    state.cache.bookings = await API.get('/bookings' + q);
+  }
+}
+async function setTerm(key, val) {
+  state.term[key] = val;
+  normalizeTerm();
+  await reloadScheduleForTerm();
+  render();
+}
+
 async function loadBookingData() {
-  const [schedule, mySchedule, classrooms, subjects, sections, teachers, closures, programs] = await Promise.all([
-    API.get('/schedule'),
-    API.get('/my-schedule'),
+  state.cache.terms = await API.get('/schedule/terms');
+  normalizeTerm();
+  const q = termQuery();
+  const [schedule, mySchedule, classrooms, subjects, sections, teachers, closures, programs, announcements] = await Promise.all([
+    API.get('/schedule' + q),
+    API.get('/my-schedule' + q),
     API.get('/classrooms'),
     API.get('/subjects'),
     API.get('/sections'),
     API.get('/teachers'),
     API.get('/closures'),
     API.get('/programs'),
+    API.get('/announcements'),
   ]);
-  Object.assign(state.cache, { schedule, mySchedule, classrooms, subjects, sections, teachers, closures, programs });
+  Object.assign(state.cache, { schedule, mySchedule, classrooms, subjects, sections, teachers, closures, programs, announcements });
   if (state.role === 'admin' || state.role === 'program_head') {
-    state.cache.bookings = await API.get('/bookings');
+    state.cache.bookings = await API.get('/bookings' + q);
     state.cache.bookingsAudit = await API.get('/reports/bookings-audit');
     state.cache.students = await API.get('/students');
     state.cache.facultySchedule = await API.get('/faculty-schedule');
+  } else if (state.role === 'teacher') {
+    // Professors can assign students to a course/section, so they need the roster.
+    state.cache.students = await API.get('/students');
   }
   if (state.role === 'admin') {
     state.cache.programHeads = await API.get('/program-heads');
@@ -1833,13 +2157,11 @@ async function loadUsersData() {
   }
 }
 
-function allModals() { return modalMarkup() + classroomModalMarkup() + userModalMarkup() + subjectModalMarkup() + studentSectionModalMarkup(); }
+function allModals() { return modalMarkup() + classroomModalMarkup() + userModalMarkup() + subjectModalMarkup() + studentSectionModalMarkup() + roomScheduleModalMarkup(); }
 
 /* ============== ROUTER ============== */
 const placeholders = {
   '#/permissions': ['Permissions', ic.shield],
-  '#/mysubjects': ['My Subjects', ic.doc],
-  '#/announcements': ['Announcements', ic.announce],
 };
 const classroomRoutes = ['#/classrooms', '#/roomdirectory'];
 const userRoutes = ['#/users'];
@@ -1918,10 +2240,18 @@ async function render() {
   if (hash === '#/chair') { app.innerHTML = renderChair() + allModals(); return; }
   if (hash === '#/student') { app.innerHTML = renderStudent() + allModals(); return; }
   if (hash === '#/schedule') { app.innerHTML = renderSchedulePage() + allModals(); return; }
+  if (hash === '#/announcements') { app.innerHTML = renderAnnouncementsPage(); return; }
+  if (hash === '#/mysubjects') { app.innerHTML = renderMySubjectsPage(); return; }
   if (hash === '#/settings') { app.innerHTML = renderSettingsPage(); return; }
   if (hash === '#/reports') {
     if (state.role !== 'admin' && state.role !== 'program_head') { location.hash = homeRouteFor(state.role); return; }
     app.innerHTML = renderReportsPage();
+    return;
+  }
+  if (hash === '#/book') {
+    if (state.role !== 'admin' && state.role !== 'program_head') { location.hash = homeRouteFor(state.role); return; }
+    app.innerHTML = renderBookingsPage('#/book') + allModals();
+    openBookingModal();
     return;
   }
   if (bookingRoutes.includes(hash)) { app.innerHTML = renderBookingsPage(hash) + allModals(); return; }
@@ -1937,7 +2267,7 @@ async function render() {
     return;
   }
   if (hash === '#/students') {
-    if (state.role !== 'admin' && state.role !== 'program_head') { location.hash = homeRouteFor(state.role); return; }
+    if (!['admin', 'program_head', 'teacher'].includes(state.role)) { location.hash = homeRouteFor(state.role); return; }
     app.innerHTML = renderStudentsPage() + allModals();
     return;
   }
@@ -1952,7 +2282,4 @@ async function render() {
 }
 
 window.addEventListener('hashchange', render);
-window.addEventListener('DOMContentLoaded', () => { loadTheme(); render(); });
-</script>
-</body>
-</html>
+window.addEventListener('DOMContentLoaded', () => { loadTheme(); loadDark(); render(); });
